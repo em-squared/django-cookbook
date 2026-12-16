@@ -1,0 +1,36 @@
+{% load i18n static tailwind_cli django_htmx  %}
+{% get_current_language as LANGUAGE_CODE %}
+
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Cotton UI: mode toggle for dark mode
+        https://django-cotton.com/ui/mode-toggle#head -->
+    <c-ui.mode-toggle.head />
+
+    <!-- Tailwind build: Cotton UI utilities + project theme (styles/app.css → assets/css/tailwind.css) -->
+    {% tailwind_css %}
+
+    <!-- HTMX
+        https://django-htmx.readthedocs.io -->
+    {% htmx_script %}
+</head>
+<body
+    class="font-sans bg-[var(--color-bg)] min-h-screen bg-fixed text-[var(--color-content-foreground)]"
+    hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+>
+    <c-ui.mode-toggle variant="switch" />
+    {{ slot }}
+
+    <!-- Cotton UI bundle first: it registers components on Alpine's alpine:init event -->
+    <script defer src="{% static 'django_cotton_ui/cotton-ui.min.js' %}"></script>
+
+    <!-- Alpine.js plugins, then Alpine core (deferred scripts run in order) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/focus@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>

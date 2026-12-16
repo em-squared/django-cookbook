@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+/* Kit tokens + dark variant + class list from `manage.py cotton_ui_sources -o styles/cotton-ui.sources.css`. */
+@import "./cotton-ui.sources.css";
+
+@source "../templates/**/*.html";
+@source "../apps/**/templates/**/*.html";
+
+/* Project tokens and extra modules live under styles/ — import more files here as needed. */
+@import "./theme.css";
