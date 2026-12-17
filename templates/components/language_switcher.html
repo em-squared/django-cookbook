@@ -1,0 +1,19 @@
+<!-- Language switcher -->
+<c-ui.dropdown align="end" offset="8">
+    <c-slot name="trigger">
+        <c-ui.button variant="ghost" class="p-2 rounded-md hover:bg-ink-100" aria-label="Language switcher">
+            <span class="fi fi-{{ LANGUAGE_COUNTRY_CODES|get_item:LANGUAGE_CODE }}"></span>
+        </c-ui.button>
+    </c-slot>
+    <form method="post" action="{% url 'set_language' %}">
+        {% csrf_token %}
+        {% for language in LANGUAGES %}
+            <c-ui.dropdown.item type="submit" name="language" value="{{ language.0 }}">
+                <c-slot name="icon">
+                    <span class="fi fi-{{ LANGUAGE_COUNTRY_CODES|get_item:language.0 }}"></span>
+                </c-slot>
+                <span>{{ language.1 }}</span>
+            </c-ui.dropdown.item>
+        {% endfor %}
+    </form>
+</c-ui.dropdown>

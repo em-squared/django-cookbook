@@ -42,6 +42,8 @@ uv run python manage.py tailwind watch
 
 Add extra style modules under `styles/` and `@import` them from `styles/app.css`.
 
+Icons (Lucide via [cotton-iconify](https://github.com/nklsw/cotton-iconify)) are documented in [docs/icons.md](docs/icons.md).
+
 ## Run
 
 ```bash

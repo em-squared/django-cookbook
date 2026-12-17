@@ -13,6 +13,8 @@ import os
 from dotenv import load_dotenv
 from pathlib import Path
 
+from django.utils.translation import gettext_lazy as _
+
 load_dotenv()
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -59,6 +61,7 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware', # https://whitenoise.readthedocs.io/en/stable/django.html
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django_htmx.middleware.HtmxMiddleware', # https://django-htmx.readthedocs.io
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -79,8 +82,11 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'django.template.context_processors.i18n',
+                'config.context_processors.global_context', # Global variables
             ],
             'builtins': [
+                'django.templatetags.i18n', # i18n tags available in all templates
                 'django_cotton.templatetags.cotton',
             ],
         },
@@ -134,7 +140,17 @@ AUTHENTICATION_BACKENDS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'en'
+
+LANGUAGES = [
+    ("en", _("English")),
+    ("fr", _("French")),
+]
+
+LANGUAGE_COUNTRY_CODES = {
+    "en": "us",
+    "fr": "fr",
+}
 
 TIME_ZONE = 'UTC'
 
@@ -174,3 +190,9 @@ DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'noreply@example.com')
 # Cotton
 
 COTTON_DIR = 'components'
+
+# Global variables
+
+GLOBAL_VARS = {
+    'site_title': os.getenv('SITE_TITLE', 'Django Cookbook'),
+}

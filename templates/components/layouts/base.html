@@ -1,11 +1,14 @@
-{% load i18n static tailwind_cli django_htmx  %}
-{% get_current_language as LANGUAGE_CODE %}
+{% load static tailwind_cli django_htmx  %}
+
+<c-vars page-title />
 
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <title>{{ site_title }} - {{ page_title }}</title>
 
     <!-- Cotton UI: mode toggle for dark mode
         https://django-cotton.com/ui/mode-toggle#head -->
@@ -14,15 +17,18 @@
     <!-- Tailwind build: Cotton UI utilities + project theme (styles/app.css → assets/css/tailwind.css) -->
     {% tailwind_css %}
 
+    <!-- Flag Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css" />
+
     <!-- HTMX
         https://django-htmx.readthedocs.io -->
     {% htmx_script %}
 </head>
 <body
-    class="font-sans bg-[var(--color-bg)] min-h-screen bg-fixed text-[var(--color-content-foreground)]"
-    hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+    class="min-h-screen font-sans bg-fixed bg-surface text-on-surface"
+    hx-headers='{ "X-CSRFToken": "{{ csrf_token }}" }'
+    x-data="{ sidebarToggle: false, lockedSidebar: true, scrollToTop: false, stickyMenu: false, isApplicationMenuOpen: false }"
 >
-    <c-ui.mode-toggle variant="switch" />
     {{ slot }}
 
     <!-- Cotton UI bundle first: it registers components on Alpine's alpine:init event -->

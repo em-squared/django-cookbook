@@ -1,0 +1,86 @@
+<!-- App Header -->
+<header
+    x-data="{ isApplicationMenuOpen: false }"
+    @keydown.window="(e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $refs.searchInput?.focus(); } }"
+    class="sticky top-0 z-50 flex w-full shrink-0 border-outline bg-surface xl:border-b"
+>
+    <div
+        class="flex grow flex-col items-center justify-between xl:flex-row xl:px-6"
+    >
+        <!-- Left side content -->
+        <div
+            class="flex w-full items-center justify-between gap-2 border-b border-outline px-3 py-3 sm:gap-4 xl:justify-normal xl:border-b-0 xl:px-0 xl:py-4"
+        >
+            <div class="flex items-center gap-2">
+                <!-- Sidebar Toggle Button -->
+                <c-ui.button
+                    @click.stop="sidebarToggle = !sidebarToggle; lockedSidebar = !lockedSidebar"
+                    aria-label="{% trans "Toggle Sidebar" %}"
+                    icon
+                >
+                    <!-- XIcon (shown when mobile sidebar is open) -->
+                    <span class="xl:hidden" x-show="sidebarToggle">
+                        <c-icons.x class="size-6" />
+                    </span>
+
+                    <!-- MenuTwoIcon (shown by default / desktop) -->
+                    <span class="xl:block hidden" x-show="!sidebarToggle">
+                        <c-icons.panel-left-close-duotone class="size-6" />
+                    </span>
+                    <span class="xl:block hidden" x-show="sidebarToggle">
+                        <c-icons.panel-left-open-duotone class="size-6" />
+                    </span>
+                    <span class="xl:hidden" x-show="!sidebarToggle">
+                        <c-icons.menu class="size-6" />
+                    </span>
+                </c-ui.button>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Mobile Logo -->
+                <a href="{% url 'home' %}" class="xl:hidden">
+                    <c-icons.book-text-filled class="size-8" />
+                </a>
+            </div>
+
+            <!-- Search Input (Desktop) -->
+            <div class="hidden xl:block w-full max-w-107.5">
+                <c-header.search-form />
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Mobile Application Menu Toggle Button -->
+                <c-ui.button
+                    class="xl:hidden"
+                    @click.stop="isApplicationMenuOpen = !isApplicationMenuOpen"
+                    aria-label="{% trans "Toggle application menu" %}"
+                    variant="ghost"
+                    icon
+                >
+                    <span><c-icons.ellipsis class="size-6" /></span>
+                </c-ui.button>
+            </div>
+        </div>
+        <!-- End left side content -->
+
+        <!-- Right side content -->
+        <div
+            class="w-full items-center justify-between gap-4 px-5 py-4 shadow-theme-md xl:flex xl:justify-end xl:px-0 xl:shadow-none"
+            :class="isApplicationMenuOpen ? 'flex' : 'hidden'"
+        >
+            <div class="flex items-center gap-2 2xsm:gap-3">
+                <!-- Theme Toggler -->
+                <c-ui.mode-toggle variant="switch" />
+
+                <!-- Notification Dropdown -->
+                {% comment %} <include src="./notification-dropdown.html" /> {% endcomment %}
+            </div>
+
+            <!-- Language Switcher -->
+            <c-language-switcher />
+            <!-- User Dropdown -->
+            <c-header.user-dropdown />
+        </div>
+    </div>
+</header>
+<!-- App Header End -->
