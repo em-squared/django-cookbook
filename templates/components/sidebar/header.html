@@ -3,11 +3,11 @@
     :class="sidebarToggle ? 'xl:justify-center' : 'justify-between'"
     class="sidebar-header flex items-center gap-2 pt-5 pb-8"
 >
-    <a href="{% url 'home' %}">
+    <a href="{% url 'core:home' %}">
         <span class="sr-only">{% trans "homepage" %}</span>
         <div class="flex gap-2 items-center" :class="sidebarToggle ? 'xl:hidden' : ''">
             <c-icons.book-text-filled class="size-6" />
-            <span class="text-xl font-bold">{{ site_title }}</span>
+            <span class="text-xl font-bold whitespace-nowrap">{{ site_title }}</span>
         </div>
 
         <span :class="sidebarToggle ? 'xl:block hidden' : 'hidden'"><c-icons.book-text-filled class="size-8" /></span>

@@ -13,7 +13,7 @@
         <c-slot name="right_addon">
             <div class="flex items-center gap-2">
             {% if not request|is_mobile %}
-                <c-ui.badge color="gray" size="sm">
+                <c-ui.badge color="zinc" size="xs">
                     {% if request.user_agent.os.family == 'Mac OS X' %}<span>⌘</span>{% else %}<span>Ctrl</span>{% endif %}
                     <span>+</span>
                     <span>K</span>

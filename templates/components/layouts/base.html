@@ -10,6 +10,12 @@
     
     <title>{{ site_title }} - {{ page_title }}</title>
 
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'apple-touch-icon.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'favicon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'favicon-16x16.png' %}">
+    <link rel="manifest" href="{% static 'site.webmanifest' %}">
+
     <!-- Cotton UI: mode toggle for dark mode
         https://django-cotton.com/ui/mode-toggle#head -->
     <c-ui.mode-toggle.head />
@@ -27,7 +33,8 @@
 <body
     class="min-h-screen font-sans bg-fixed bg-surface text-on-surface"
     hx-headers='{ "X-CSRFToken": "{{ csrf_token }}" }'
-    x-data="{ sidebarToggle: false, lockedSidebar: true, scrollToTop: false, stickyMenu: false, isApplicationMenuOpen: false }"
+    x-data="base"
+    @resize.window="onResize()"
 >
     {{ slot }}
 
@@ -38,5 +45,34 @@
     <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/focus@3.x.x/dist/cdn.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- Alpine.js data -->
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('base', () => ({
+                sidebarToggle: false, // If true, the sidebar is collapsed on desktop, visible on mobile
+                lockedSidebar: false, // If true, the sidebar is always visible on desktop
+                xlViewport: false, // If true, the viewport is large enough to display the sidebar
+                isApplicationMenuOpen: false,
+
+                init() {
+                    let lockedSidebar = localStorage.getItem('lockedSidebar');
+                    if (lockedSidebar) {
+                        this.lockedSidebar = lockedSidebar === 'true' ? true : false;
+                        this.sidebarToggle = this.lockedSidebar ? false : true;
+                    } else {
+                        this.lockedSidebar = true;
+                        this.sidebarToggle = false;
+                        localStorage.setItem('lockedSidebar', 'true');
+                    }
+                    this.onResize();
+                },
+
+                onResize() {
+                    this.xlViewport = window.innerWidth >= 1280;
+                },
+            }));
+        });
+    </script>
 </body>
 </html>

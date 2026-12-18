@@ -1,0 +1,19 @@
+{% load nav %}
+<c-ui.navlist.group>
+    <c-ui.navlist.icon-collapsible-item href="{% url 'core:home' %}" :current="{% is_active_url 'home' %}" collapsed="xlViewport && sidebarToggle">
+        <c-slot name="icon"><c-icons.layout-dashboard-duotone class="size-6" /></c-slot>
+        {% trans "Dashboard" %}
+    </c-ui.navlist.icon-collapsible-item>
+    <c-ui.navlist.icon-collapsible-item href="{% url 'core:projects' %}" :current="{% is_active_url 'projects' %}" collapsed="xlViewport && sidebarToggle">
+        <c-slot name="icon"><c-icons.drafting-compass-duotone class="size-6" /></c-slot>
+        {% trans "Projects" %}
+    </c-ui.navlist.icon-collapsible-item>
+    <c-ui.navlist.icon-collapsible-item href="{% url 'core:tasks' %}" :current="{% is_active_url 'tasks' %}" collapsed="xlViewport && sidebarToggle">
+        <c-slot name="icon"><c-icons.list-todo-duotone class="size-6" /></c-slot>
+        {% trans "Tasks" %}
+    </c-ui.navlist.icon-collapsible-item>
+    <c-ui.navlist.icon-collapsible-item href="{% url 'core:reports' %}" :current="{% is_active_url 'reports' %}" collapsed="xlViewport && sidebarToggle">
+        <c-slot name="icon"><c-icons.chart-area-duotone class="size-6" /></c-slot>
+        {% trans "Reports" %}
+    </c-ui.navlist.icon-collapsible-item>
+</c-ui.navlist.group>

@@ -2406,9 +2406,6 @@
   .text-ink-300 {
     color: var(--color-ink-300);
   }
-  .text-ink-300\! {
-    color: var(--color-ink-300) !important;
-  }
   .text-ink-400 {
     color: var(--color-ink-400);
   }
@@ -2804,9 +2801,6 @@
     }
     .hover\:text-accent-content:hover {
       color: var(--color-accent-content);
-    }
-    .hover\:text-ink-100\!:hover {
-      color: var(--color-ink-100) !important;
     }
     .hover\:text-ink-600:hover {
       color: var(--color-ink-600);

@@ -3,13 +3,6 @@
     trigger_text="{{ user.username|default:"Guest" }}"
 />
 <c-ui.dropdown position="bottom" align="end" offset="8" :trigger_text="trigger_text">
-    {% comment %} <c-slot name="trigger">
-        <c-ui.button variant="ghost" class="flex items-center gap-2 text-ink-300! hover:text-ink-100!" aria-label="User dropdown">
-            <c-icons.circle-user-round-duotone class="size-4" />
-            <span>{{ trigger_text }}</span>
-            <span class="transition-transform" :class="{ 'rotate-180': dropdownMenu }"><c-icons.chevron-down class="size-4" /></span>
-        </c-ui.button>
-    </c-slot> {% endcomment %}
     <c-slot name="trigger_icon_left">
         <c-icons.circle-user-round-duotone class="size-4" />
     </c-slot>

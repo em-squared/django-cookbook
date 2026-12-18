@@ -14,27 +14,23 @@
     x-cloak
     :class="sidebarToggle ? 'translate-x-0 xl:w-22.5' : '-translate-x-full rtl:translate-x-full'"
     class="sidebar fixed top-0 left-0 z-9999 flex h-screen w-72.5 flex-col border-r border-outline bg-surface px-5 transition-all duration-300 xl:static xl:translate-x-0 rtl:right-0 rtl:left-auto rtl:border-r-0 rtl:border-l"
-    @click.outside="if (window.innerWidth < 1280) sidebarToggle = false"
-    @mouseenter="if (window.innerWidth >= 1280 && sidebarToggle && !lockedSidebar) sidebarToggle = false"
-    @mouseleave="if (window.innerWidth >= 1280 && !sidebarToggle && !lockedSidebar) sidebarToggle = true"
+    @click.outside="if (!xlViewport) sidebarToggle = false"
+    @mouseenter="if (xlViewport && sidebarToggle && !lockedSidebar) sidebarToggle = false"
+    @mouseleave="if (xlViewport && !sidebarToggle && !lockedSidebar) sidebarToggle = true"
     aria-label="{% trans "sidebar navigation" %}"
 >
     <!-- Sidebar Header -->
     <c-sidebar.header />
 
-    <div
-        class="no-scrollbar flex flex-1 flex-col overflow-y-auto duration-300 ease-linear"
-    >
+    <div class="no-scrollbar flex flex-1 flex-col overflow-y-auto duration-300 ease-linear">
         <!-- Sidebar Menu -->
-        <nav
-            aria-label="{% trans "sidebar navigation" %}"
-        >
-        <!-- Main Nav Group -->
-        {% comment %} <include src="./sidebar-nav-group-main.html" /> {% endcomment %}
+        <c-ui.navlist class="w-full" aria-label="{% trans "sidebar navigation" %}">
+            <!-- Main Nav Group -->
+            <c-sidebar.nav-group-main />
 
-        <!-- Others Nav Group -->
-        {% comment %} <include src="./sidebar-nav-group-others.html" /> {% endcomment %}
-        </nav>
+            <!-- Others Nav Group -->
+            {% comment %} <include src="./sidebar-nav-group-others.html" /> {% endcomment %}
+        </c-ui.navlist>
         <!-- Sidebar Menu -->
     </div>
 

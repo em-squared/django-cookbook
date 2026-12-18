@@ -12,8 +12,9 @@
         >
             <div class="flex items-center gap-2">
                 <!-- Sidebar Toggle Button -->
+                <!-- Persist lockedSidebar state in local storage -->
                 <c-ui.button
-                    @click.stop="sidebarToggle = !sidebarToggle; lockedSidebar = !lockedSidebar"
+                    @click.stop="sidebarToggle = !sidebarToggle; lockedSidebar = !lockedSidebar; localStorage.setItem('lockedSidebar', lockedSidebar.toString())"
                     aria-label="{% trans "Toggle Sidebar" %}"
                     icon
                 >
@@ -37,7 +38,7 @@
 
             <div class="flex items-center gap-2">
                 <!-- Mobile Logo -->
-                <a href="{% url 'home' %}" class="xl:hidden">
+                <a href="{% url 'core:home' %}" class="xl:hidden">
                     <c-icons.book-text-filled class="size-8" />
                 </a>
             </div>

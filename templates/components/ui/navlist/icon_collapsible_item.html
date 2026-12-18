@@ -1,0 +1,28 @@
+<c-vars
+    href="#"
+    :current="False"
+    spy=""
+    class=""
+    icon=""
+    collapsed="false"
+/>
+
+{% comment %}
+Collapsible nav row: icon always visible; label hidden when `collapsed` is truthy.
+
+`collapsed` is a string containing an Alpine expression (e.g. xlViewport && sidebarToggle), not a Cotton
+`:collapsed` boolean. It is inlined into Alpine bindings at render time—use only trusted
+template literals, never user input.
+{% endcomment %}
+<a
+    href="{% if spy and href == '#' %}#{{ spy }}{% else %}{{ href }}{% endif %}"
+    {% if current %}aria-current="page"{% endif %}
+    {% if spy %}@click.prevent="scrollTo('{{ spy }}')" :class="isActive('{{ spy }}') && 'is-current'"{% endif %}
+    class="{% if current %}is-current {% endif %}{{ class }}"
+    {{ attrs }}
+>
+    <div class="flex items-center gap-2" :class="({{ collapsed }}) ? 'justify-center' : 'justify-start'">
+        {{ icon }}
+        <span :class="({{ collapsed }}) ? 'hidden' : ''">{{ slot }}</span>
+    </div>
+</a>
