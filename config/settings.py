@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     # Third party apps
+    'django_user_agents', # https://pypi.org/project/django-user-agents/
     'rest_framework', # https://www.django-rest-framework.org
     'django_htmx', # https://django-htmx.readthedocs.io
     'django_tailwind_cli', # https://django-tailwind-cli.readthedocs.io
@@ -68,6 +69,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'django_user_agents.middleware.UserAgentMiddleware', # https://pypi.org/project/django-user-agents/
 ]
 
 ROOT_URLCONF = 'config.urls'

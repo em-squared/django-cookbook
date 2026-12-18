@@ -1,16 +1,25 @@
+{% load user_agents %}
 <!-- TODO: Handle async search results -->
 <form @submit.prevent x-data="{ searchValue: '' }">
-    <c-ui.input placeholder="{% trans "Search everywhere..." %}" x-ref="searchInput" x-model="searchValue">
+    <c-ui.input
+        placeholder="{% trans "Search everywhere..." %}"
+        x-ref="searchInput"
+        x-model="searchValue"
+        @keydown.window="(e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $refs.searchInput?.focus(); } }"
+    >
         <c-slot name="left_addon">
             <c-icons.search class="size-5" />
         </c-slot>
         <c-slot name="right_addon">
-            {% comment %} <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2">
+            {% if not request|is_mobile %}
                 <c-ui.badge color="gray" size="sm">
-                    <span>⌘</span>
+                    {% if request.user_agent.os.family == 'Mac OS X' %}<span>⌘</span>{% else %}<span>Ctrl</span>{% endif %}
+                    <span>+</span>
                     <span>K</span>
                 </c-ui.badge>
-            </div> {% endcomment %}
+            {% endif %}
+            </div>
         </c-slot>
         <c-slot name="right_addon_action">
             <c-ui.button class="text-muted hover:text-ink-900 dark:hover:text-ink-100" variant="text" size="xs" icon @click="searchValue = ''" x-show="searchValue !== ''">

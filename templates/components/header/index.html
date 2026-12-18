@@ -1,7 +1,6 @@
 <!-- App Header -->
 <header
     x-data="{ isApplicationMenuOpen: false }"
-    @keydown.window="(e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $refs.searchInput?.focus(); } }"
     class="sticky top-0 z-50 flex w-full shrink-0 border-outline bg-surface xl:border-b"
 >
     <div
