@@ -1,4 +1,45 @@
 <c-layouts.app page-title="Home">
-    <h1>Hello World</h1>
-    <p>Is it home page? {{ request.resolver_match.url_name }}</p>
+    <div class="flex flex-col gap-4">
+        <h1>Hello World</h1>
+        <p>Is it home page? {{ request.resolver_match.url_name }}</p>
+
+        <!-- Dialog -->
+        <h2 class="text-xl font-semibold">Dialogs</h2>
+        <div class="flex gap-4">
+            <c-ui.dialog>
+                <c-slot name="trigger">
+                    <c-ui.button>Open Dialog</c-ui.button>
+                </c-slot>
+
+                <c-slot name="header">Hello World</c-slot>
+
+                <p>This is a short dialog</p>
+
+                <c-slot name="footer">
+                    <c-ui.button variant="ghost" @click="close()">Close</c-ui.button>
+                </c-slot>
+            </c-ui.dialog>
+
+            <c-ui.dialog size="xl">
+                <c-slot name="trigger">
+                    <c-ui.button>Open Long Dialog</c-ui.button>
+                </c-slot>
+
+                <c-slot name="header">Hello World</c-slot>
+                
+                <div class="flex flex-col gap-4">
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris elit eros, mollis non massa nec, suscipit mattis odio. Maecenas luctus purus nec ligula hendrerit sodales. Suspendisse sed purus risus. Vestibulum blandit sem leo, non vulputate arcu hendrerit vel. Quisque posuere, est ut pulvinar posuere, magna sapien aliquam nunc, nec feugiat velit nibh in ipsum. Maecenas vel risus sit amet mauris faucibus finibus id sed nibh. Fusce tincidunt mattis tortor a dignissim. Pellentesque pharetra commodo est eu sollicitudin.</p>
+                    <p>Pellentesque id augue at tellus dignissim gravida sed eget nibh. Donec nec dapibus magna, at elementum ante. Nunc rutrum orci vitae diam vestibulum, vitae tempor ipsum mollis. Integer dui lacus, dictum in magna at, sollicitudin tincidunt ipsum. Integer ultricies elementum risus, nec venenatis sem lobortis et. Vestibulum sagittis, quam quis dapibus tincidunt, quam nisl imperdiet felis, eu pretium eros elit eu mi. Duis sollicitudin, neque congue auctor dignissim, urna dui porttitor lectus, eu accumsan orci mi vel tortor. Etiam facilisis scelerisque risus, ut vehicula urna gravida eget.</p>
+                    <p>Proin rutrum justo eget aliquam hendrerit. Donec suscipit vel eros nec porttitor. Sed porta velit nec condimentum congue. In tincidunt turpis sem, at cursus diam blandit non. Sed viverra non libero vitae aliquet. Cras condimentum sapien at dolor suscipit auctor. Ut at sagittis est. Aliquam lacinia tellus a lacus malesuada, vehicula rhoncus velit pharetra. Etiam eu augue in dui tempor rhoncus ut vitae augue. Aenean malesuada orci et massa tristique, ac euismod libero auctor. Sed at justo tempus, sagittis urna vitae, lacinia mi. Pellentesque et nibh varius quam auctor dapibus ac ac urna.</p>
+                    <p>Maecenas aliquet maximus nulla vel pellentesque. Nullam a magna finibus, bibendum sapien ac, elementum mauris. Aliquam interdum nunc non nunc porta, ut facilisis nulla facilisis. Morbi congue facilisis augue, ut congue urna vehicula non. Vestibulum tincidunt risus non sem porttitor pellentesque. Ut cursus, enim et porttitor varius, mi velit dapibus enim, a interdum orci ipsum eu nunc. Integer at orci ultricies, porttitor nisi id, luctus ex. Praesent bibendum hendrerit nisl, nec volutpat velit faucibus eget.</p>
+                    <p>Cras orci sem, blandit vel gravida pharetra, vulputate in metus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Donec a mattis nibh. Etiam porta mi nec tellus luctus consequat. Praesent cursus hendrerit malesuada. Donec vel est fermentum purus imperdiet cursus. Donec mattis fringilla augue ut dignissim. In eu sapien purus. In euismod varius lorem, id vestibulum turpis accumsan fringilla. Sed sollicitudin dictum lectus vel congue. Quisque ultricies mi a eros pellentesque bibendum. In quis sem risus. Etiam sed venenatis erat. Curabitur eu lorem vel purus sodales ornare ut ut diam. Etiam fringilla vulputate interdum. Morbi faucibus at neque ultrices condimentum.</p>
+                </div>
+
+                <c-slot name="footer">
+                    <c-ui.button variant="ghost" @click="close()">Close</c-ui.button>
+                </c-slot>
+            </c-ui.dialog>
+        </div>
+        <!-- End Dialog -->
+    </div>
 </c-layouts.app>

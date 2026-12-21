@@ -562,6 +562,12 @@
   .z-10 {
     z-index: 10;
   }
+  .z-20 {
+    z-index: 20;
+  }
+  .z-30 {
+    z-index: 30;
+  }
   .z-40 {
     z-index: 40;
   }
@@ -570,6 +576,9 @@
   }
   .z-99 {
     z-index: 99;
+  }
+  .z-100 {
+    z-index: 100;
   }
   .z-9999 {
     z-index: 9999;
@@ -606,6 +615,9 @@
   }
   .my-1 {
     margin-block: var(--spacing);
+  }
+  .my-auto {
+    margin-block: auto;
   }
   .-mt-1 {
     margin-top: calc(var(--spacing) * -1);
@@ -862,6 +874,9 @@
   }
   .min-h-\[42px\] {
     min-height: 42px;
+  }
+  .min-h-full {
+    min-height: 100%;
   }
   .min-h-screen {
     min-height: 100vh;
