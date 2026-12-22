@@ -1,0 +1,55 @@
+<c-vars
+    form
+    in_dialog
+    example
+    form_action
+/>
+
+{% if example %}
+    {% url 'core:example_update' example.pk as form_action %}
+{% else %}
+    {% url 'core:example_create' as form_action %}
+{% endif %}
+
+<form
+    method="post"
+    action="{{ form_action }}"
+    {% if in_dialog %}
+    hx-post="{{ form_action }}"
+    hx-swap="outerHTML"
+    {% endif %}
+    class="flex flex-col gap-4"
+>
+    {% csrf_token %}
+
+    <c-ui.input
+        label="{% trans 'Name' %}"
+        :form="form"
+        name="name"
+        id="id_name"
+        value="{{ form.name.value|default:'' }}"
+        :attrs="{'aria-invalid': form.name.errors and 'true' or 'false'}"
+    />
+
+    <c-ui.textarea
+        label="{% trans 'Description' %}"
+        :form="form"
+        name="description"
+        id="id_description"
+        rows="3"
+        class="block w-full rounded-control border bg-[--color-input-bg] text-ink-900 dark:text-ink-100
+                border-ink-300 dark:border-ink-700 shadow-[--shadow-input]
+                placeholder:text-ink-400 dark:placeholder:text-ink-500
+                focus-ring text-sm py-2 px-3"
+        {% if form.description.errors %}aria-invalid="true"{% endif %}
+    >{{ form.description.value|default:'' }}</c-ui.textarea>
+
+    <div class="flex justify-end gap-2">
+        <button
+            type="submit"
+            class="cursor-pointer whitespace-nowrap rounded-button text-sm py-2 px-4 font-medium transition text-center focus-ring bg-accent text-accent-foreground hover:bg-accent-content border border-transparent"
+        >
+            {% trans 'Save' %}
+        </button>
+    </div>
+</form>

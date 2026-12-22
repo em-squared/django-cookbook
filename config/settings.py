@@ -48,7 +48,6 @@ INSTALLED_APPS = [
     # Third party apps
     'django_user_agents', # https://pypi.org/project/django-user-agents/
     'rest_framework', # https://www.django-rest-framework.org
-    'django_htmx', # https://django-htmx.readthedocs.io
     'django_tailwind_cli', # https://django-tailwind-cli.readthedocs.io
     'django_cotton', # https://django-cotton.com
     'django_cotton_ui', # https://django-cotton.com/ui
@@ -64,7 +63,6 @@ MIDDLEWARE = [
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
-    'django_htmx.middleware.HtmxMiddleware', # https://django-htmx.readthedocs.io
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',

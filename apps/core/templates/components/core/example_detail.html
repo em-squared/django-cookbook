@@ -1,0 +1,30 @@
+{% load i18n %}
+<c-vars example />
+
+<div class="flex flex-col gap-2">
+    <h3 class="text-lg font-bold">{{ example.name }}</h3>
+    <p class="text-sm text-surface-foreground-muted">{% trans 'Created at: ' %}{{ example.created_at|date:'j b Y H:i' }}</p>
+    <div>{{ example.description }}</div>
+
+    <div class="flex flex-wrap items-center gap-2 pt-2">
+        <!-- HTMX Dialog Form -->
+        <c-ui.dialog @examplesChanged.window="close()">
+            <c-slot name="trigger">
+                <c-ui.button
+                    id="edit-example-{{ example.pk }}"
+                    hx-get="{% url 'core:example_update' example.pk %}"
+                    hx-target="#edit-example-form-{{ example.pk }}"
+                    hx-swap="innerHTML"
+                >{% trans 'Edit (modal)' %}</c-ui.button>
+            </c-slot>
+            <c-slot name="header">{% trans 'Edit example' %}</c-slot>
+
+            <div id="edit-example-form-{{ example.pk }}">
+                <p class="text-sm text-muted">{% trans 'Loading…' %}</p>
+            </div>
+        </c-ui.dialog>
+        <!-- End HTMX Dialog Form -->
+
+        <c-ui.button href="{% url 'core:example_update' example.pk %}">{% trans 'Edit (standalone page)' %}</c-ui.button>
+    </div>
+</div>

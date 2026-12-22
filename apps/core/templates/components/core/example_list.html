@@ -1,0 +1,13 @@
+<c-vars examples />
+
+{% for example in examples %}
+{% if forloop.first %}
+    <ul class="flex flex-col gap-4">
+{% endif %}
+    <li><c-core.example-detail :example="example" /></li>
+{% if forloop.last %}
+    </ul>
+{% endif %}
+{% empty %}
+<div class="text-sm text-surface-foreground-muted">{% trans 'No examples found' %}</div>
+{% endfor %}

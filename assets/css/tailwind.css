@@ -322,6 +322,7 @@
     --color-ink-900: var(--color-zinc-900);
     --color-ink-950: var(--color-zinc-950);
     --color-surface-foreground: var(--color-ink-900);
+    --color-surface-foreground-muted: var(--color-ink-600);
     --color-outline: var(--color-ink-300);
     --color-info: var(--color-info);
     --color-info-content: var(--color-info-content);
@@ -1185,6 +1186,9 @@
   }
   .justify-center {
     justify-content: center;
+  }
+  .justify-end {
+    justify-content: flex-end;
   }
   .justify-start {
     justify-content: flex-start;
@@ -2538,6 +2542,9 @@
   }
   .text-surface-foreground {
     color: var(--color-surface-foreground);
+  }
+  .text-surface-foreground-muted {
+    color: var(--color-surface-foreground-muted);
   }
   .text-teal-700 {
     color: var(--color-teal-700);
@@ -4064,6 +4071,7 @@
   --color-accent-foreground: var(--color-red-950);
   --color-bg: var(--color-slate-900);
   --color-surface-foreground: var(--color-slate-50);
+  --color-surface-foreground-muted: var(--color-slate-400);
   --color-outline: var(--color-slate-700);
   --color-info: var(--color-blue-600);
   --color-info-content: var(--color-blue-300);

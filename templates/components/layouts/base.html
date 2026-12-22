@@ -1,4 +1,4 @@
-{% load static tailwind_cli django_htmx  %}
+{% load static tailwind_cli  %}
 
 <c-vars page-title />
 
@@ -25,10 +25,6 @@
 
     <!-- Flag Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.3.2/css/flag-icons.min.css" />
-
-    <!-- HTMX
-        https://django-htmx.readthedocs.io -->
-    {% htmx_script %}
 </head>
 <body
     class="min-h-screen font-sans bg-fixed bg-surface text-surface-foreground"
@@ -40,6 +36,10 @@
 
     <!-- Cotton UI bundle first: it registers components on Alpine's alpine:init event -->
     <script defer src="{% static 'js/cotton-ui-override.js' %}"></script>
+
+    <!-- HTMX -->
+    <script defer src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/htmx.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.2/dist/ext/hx-alpine-compat.js"></script>
 
     <!-- Alpine.js plugins, then Alpine core (deferred scripts run in order) -->
     <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
@@ -72,6 +72,40 @@
                     this.xlViewport = window.innerWidth >= 1280;
                 },
             }));
+        });
+    </script>
+    <script>
+        function closeDialogContaining(el) {
+            let node = el;
+            while (node) {
+                if (node._x_dataStack) {
+                    for (const data of node._x_dataStack) {
+                        if (typeof data.close === 'function') {
+                            data.close();
+                            return true;
+                        }
+                    }
+                }
+                node = node.parentElement;
+            }
+            return false;
+        }
+        function isExampleFormAction(action) {
+            return action.includes('/examples/new') || action.includes('/edit/');
+        }
+        document.body.addEventListener('htmx:after:request', function (evt) {
+            const ctx = evt.detail.ctx;
+            if (!ctx.response || ctx.response.status !== 204) return;
+            const source = ctx.sourceElement;
+            if (!source || source.tagName !== 'FORM') return;
+            if (!isExampleFormAction(ctx.request.action || '')) return;
+            closeDialogContaining(source);
+        });
+        document.body.addEventListener('examplesChanged', function () {
+            const addHost = document.getElementById('add-example-form');
+            if (addHost) {
+                closeDialogContaining(addHost);
+            }
         });
     </script>
 </body>

@@ -1,6 +1,49 @@
 <c-layouts.app page-title="Home">
     <div class="flex flex-col gap-4">
-        <h1>Hello World</h1>
+        <h1 class="text-2xl font-bold">Examples</h1>
+
+        <div class="flex justify-start gap-2">
+            <c-ui.button
+                id="refresh-examples-button"
+                class="flex items-center justify-center gap-2"
+                hx-get="{% url 'core:example_list' %}"
+                hx-trigger="click from:#refresh-examples-button"
+                hx-swap="innerHTML"
+                hx-target="#example-list"
+            ><c-icons.refresh-ccw class="size-4" /> {% trans 'Refresh examples' %}</c-ui.button>
+        </div>
+        
+        <div class="flex justify-start gap-2">
+            <!-- HTMX Dialog Form -->
+            <c-ui.dialog @examplesChanged.window="close()">
+                <c-slot name="trigger">
+                    <c-ui.button
+                        id="add-example-trigger"
+                        hx-get="{% url 'core:example_create' %}"
+                        hx-target="#add-example-form"
+                        hx-swap="innerHTML"
+                    >{% trans 'Add example (modal)' %}</c-ui.button>
+                </c-slot>
+                <c-slot name="header">{% trans 'Add example' %}</c-slot>
+
+                <div id="add-example-form">
+                    <p class="text-sm text-muted">{% trans 'Loading…' %}</p>
+                </div>
+            </c-ui.dialog>
+            <!-- End HTMX Dialog Form -->
+
+            <c-ui.button href="{% url 'core:example_create' %}">{% trans 'Add example (standalone page)' %}</c-ui.button>
+        </div>
+
+        <div
+            id="example-list"
+            hx-get="{% url 'core:example_list' %}"
+            hx-trigger="examplesChanged from:body"
+            hx-swap="innerHTML"
+        >
+            <c-core.example-list :examples="examples" />
+        </div>
+
         <p>Is it home page? app_name:url_name <c-ui.badge variant="solid">{{ request.resolver_match.app_name }}:{{ request.resolver_match.url_name }}</c-ui-badge></p>
 
         <!-- Dialog -->
@@ -45,44 +88,68 @@
         <!-- Checkboxes/Radios Segmented-->
         <h2 class="text-xl font-semibold">Checkboxes/Radios Segmented</h2>
 
+        <c-ui.radio.group name="like" label="Do you like this page?" value="yes" horizontal>
+            <c-ui.radio value="yes" label="Yes" color="success" description="Yes, I like this page" />
+            <c-ui.radio value="no" label="No" color="danger" description="No, I don't like this page" />
+            <c-ui.radio value="maybe" label="Maybe" color="warning" description="Maybe, I don't know" />
+            <c-ui.radio value="idontknow" label="I don't know" color="info" description="I don't know, I don't like this page" />
+            <c-ui.radio value="default" label="Can you repeat the question?" description="Can you repeat the question?" />
+        </c-ui.radio.group>
+
         <c-ui.radio.group name="like" label="Do you like this page?" variant="pill" value="yes">
-            <c-ui.radio value="yes" label="Yes" color="success" />
-            <c-ui.radio value="no" label="No" color="danger" />
-            <c-ui.radio value="maybe" label="Maybe" color="warning" />
-            <c-ui.radio value="idontknow" label="I don't know" color="info" />
-            <c-ui.radio value="default" label="Can you repeat the question?" />
+            <c-ui.radio value="yes" label="Yes" color="success" description="Yes, I like this page" />
+            <c-ui.radio value="no" label="No" color="danger" description="No, I don't like this page" />
+            <c-ui.radio value="maybe" label="Maybe" color="warning" description="Maybe, I don't know" />
+            <c-ui.radio value="idontknow" label="I don't know" color="info" description="I don't know, I don't like this page" />
+            <c-ui.radio value="default" label="Can you repeat the question?" description="Can you repeat the question?" />
         </c-ui.radio.group>
 
         <c-ui.radio.group name="like" label="Do you like this page?" variant="segmented" value="yes">
-            <c-ui.radio value="yes" label="Yes" color="success" />
-            <c-ui.radio value="no" label="No" color="danger" />
-            <c-ui.radio value="maybe" label="Maybe" color="warning" />
-            <c-ui.radio value="idontknow" label="I don't know" color="info" />
-            <c-ui.radio value="default" label="Can you repeat the question?" />
+            <c-ui.radio value="yes" label="Yes" color="success" description="Yes, I like this page" />
+            <c-ui.radio value="no" label="No" color="danger" description="No, I don't like this page" />
+            <c-ui.radio value="maybe" label="Maybe" color="warning" description="Maybe, I don't know" />
+            <c-ui.radio value="idontknow" label="I don't know" color="info" description="I don't know, I don't like this page" />
+            <c-ui.radio value="default" label="Can you repeat the question?" description="Can you repeat the question?" />
         </c-ui.radio.group>
 
         <c-ui.radio.group name="like" label="Do you like this page?" variant="cards" value="yes">
-            <c-ui.radio value="yes" label="Yes" color="success" />
-            <c-ui.radio value="no" label="No" color="danger" />
-            <c-ui.radio value="maybe" label="Maybe" color="warning" />
-            <c-ui.radio value="idontknow" label="I don't know" color="info" />
-            <c-ui.radio value="default" label="Can you repeat the question?" />
+            <c-ui.radio value="yes" label="Yes" color="success" description="Yes, I like this page" />
+            <c-ui.radio value="no" label="No" color="danger" description="No, I don't like this page" />
+            <c-ui.radio value="maybe" label="Maybe" color="warning" description="Maybe, I don't know" />
+            <c-ui.radio value="idontknow" label="I don't know" color="info" description="I don't know, I don't like this page" />
+            <c-ui.radio value="default" label="Can you repeat the question?" description="Can you repeat the question?" />
         </c-ui.radio.group>
 
-        <c-ui.checkbox.group name="checkbox-styles" label="Checkbox styles" variant="segmented">
-            <c-ui.checkbox value="info" label="Info" color="info" />
-            <c-ui.checkbox value="success" label="Success" color="success" />
-            <c-ui.checkbox value="danger" label="Danger" color="danger" />
-            <c-ui.checkbox value="warning" label="Warning" color="warning" />
-            <c-ui.checkbox value="default" label="Default" />
+        <c-ui.checkbox.group name="checkbox-styles" label="Checkbox styles" :values="['info']" horizontal>
+            <c-ui.checkbox value="info" label="Info" color="info" description="Info" />
+            <c-ui.checkbox value="success" label="Success" color="success" description="Success" />
+            <c-ui.checkbox value="danger" label="Danger" color="danger" description="Danger" />
+            <c-ui.checkbox value="warning" label="Warning" color="warning" description="Warning" />
+            <c-ui.checkbox value="default" label="Default" description="Default" />
         </c-ui.checkbox.group>
 
-        <c-ui.checkbox.group name="checkbox-styles" label="Checkbox styles" variant="cards">
-            <c-ui.checkbox value="info" label="Info" color="info" />
-            <c-ui.checkbox value="success" label="Success" color="success" />
-            <c-ui.checkbox value="danger" label="Danger" color="danger" />
-            <c-ui.checkbox value="warning" label="Warning" color="warning" />
-            <c-ui.checkbox value="default" label="Default" />
+        <c-ui.checkbox.group name="checkbox-styles" label="Checkbox styles" variant="segmented" :values="['info']">
+            <c-ui.checkbox value="info" label="Info" color="info" description="Info" />
+            <c-ui.checkbox value="success" label="Success" color="success" description="Success" />
+            <c-ui.checkbox value="danger" label="Danger" color="danger" description="Danger" />
+            <c-ui.checkbox value="warning" label="Warning" color="warning" description="Warning" />
+            <c-ui.checkbox value="default" label="Default" description="Default" />
+        </c-ui.checkbox.group>
+
+        <c-ui.checkbox.group name="checkbox-styles" label="Checkbox styles" variant="segmented" :values="['info']">
+            <c-ui.checkbox value="info" label="Info" color="info" description="Info" />
+            <c-ui.checkbox value="success" label="Success" color="success" description="Success" />
+            <c-ui.checkbox value="danger" label="Danger" color="danger" description="Danger" />
+            <c-ui.checkbox value="warning" label="Warning" color="warning" description="Warning" />
+            <c-ui.checkbox value="default" label="Default" description="Default" />
+        </c-ui.checkbox.group>
+
+        <c-ui.checkbox.group name="checkbox-styles" label="Checkbox styles" variant="cards" :values="['info']">
+            <c-ui.checkbox value="info" label="Info" color="info" description="Info" />
+            <c-ui.checkbox value="success" label="Success" color="success" description="Success" />
+            <c-ui.checkbox value="danger" label="Danger" color="danger" description="Danger" />
+            <c-ui.checkbox value="warning" label="Warning" color="warning" description="Warning" />
+            <c-ui.checkbox value="default" label="Default" description="Default" />
         </c-ui.checkbox.group>
         <!-- End Checkboxes/Radios Segmented-->
     </div>
