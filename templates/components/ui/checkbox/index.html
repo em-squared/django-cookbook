@@ -22,11 +22,11 @@
     @keydown.enter.stop.prevent="{% if not disabled %}toggle('{{ value }}'){% endif %}"
     @keydown.space.stop.prevent="{% if not disabled %}toggle('{{ value }}'){% endif %}"
     class="flex items-start gap-3 cursor-pointer focus-ring {% if disabled %}opacity-50 cursor-not-allowed{% endif %} {{ class }}"
+    x-data="{ variant: $el.closest('[data-variant]')?.dataset.variant || 'default' }"
     x-bind:class="(() => {
-        const variant = $el.closest('[data-variant]')?.dataset.variant || 'default';
         const classes = [];
 
-        if (variant === 'default') {
+        if (variant === 'default' || variant === 'pill') {
             // Base layout classes are static, no dynamic classes needed for default
         } else if (variant === 'segmented') {
             classes.push('px-4', 'py-2', 'font-medium', 'transition-[background-color,color]', 'border-r', 'border-ink-200', 'dark:border-ink-700', 'last:border-r-0', 'first:rounded-l-[var(--radius-control)]', 'last:rounded-r-[var(--radius-control)]');
@@ -109,23 +109,27 @@
             </span>
         {% elif label %}
             <div class="flex-1">
-                <div class="font-medium" :class="{
-                    {% if not color or not accent %}
-                    'text-ink-900 dark:text-ink-100',
-                    {% else %}
-                    'text-{{ color }}-foreground',
-                    {% endif %}
-                }">
+                <div
+                    class="font-medium text-ink-900 dark:text-ink-100"
+                    :class="{
+                        {% if accent %}
+                        'text-{{ color }}-foreground': isChecked('{{ value }}') && variant.includes(['pills', 'segmented']),
+                        'text-ink-900 dark:text-ink-100': !isChecked('{{ value }}')
+                        {% endif %}
+                    }"
+                >
                     {{ label }}
                 </div>
                 {% if description %}
-                    <div class="text-sm mt-1" :class="{
-                        {% if not color or not accent %}
-                        'text-ink-600 dark:text-ink-400',
-                        {% else %}
-                        'text-{{ color }}-foreground',
-                        {% endif %}
-                    }">
+                    <div
+                        class="text-sm text-ink-600 dark:text-ink-400 mt-1"
+                        :class="{
+                            {% if accent %}
+                            'text-{{ color }}-foreground': isChecked('{{ value }}') && variant.includes(['pills', 'segmented']),
+                            'text-ink-600 dark:text-ink-400': !isChecked('{{ value }}')
+                            {% endif %}
+                        }"
+                    >
                         {{ description }}
                     </div>
                 {% endif %}

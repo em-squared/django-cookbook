@@ -27,7 +27,8 @@
     @keydown.right.prevent="selectNext()"
     @keydown.left.prevent="selectPrevious()"
     class="flex items-start gap-3 cursor-pointer focus-ring {% if disabled %}opacity-50 cursor-not-allowed{% endif %} {{ class }}"
-    x-bind:class="itemClasses($el, '{{ value }}', {% if accent %}true{% else %}false{% endif %}, '{{ color }}')"
+    x-data="{ variant: $el.closest('[data-variant]')?.dataset.variant || 'default' }"
+    x-bind:class="itemClasses($el, '{{ value }}', {% if accent %}true{% else %}false{% endif %}, '{{ color }}', variant)"
 >
     {% comment %}Hidden native radio input for form submission{% endcomment %}
     <input
@@ -73,23 +74,31 @@
             </span>
         {% elif label %}
             <div class="flex-1">
-                <div class="font-medium" :class="{
-                    {% if not color or not accent %}
-                    'text-ink-900 dark:text-ink-100',
-                    {% else %}
-                    'text-{{ color }}-foreground',
-                    {% endif %}
-                }">
+                <div
+                    class="font-medium"
+                    :class="{
+                        {% if accent %}
+                        'text-{{ color }}-foreground': isSelected('{{ value }}') && variant.includes(['pills', 'segmented']),
+                        'text-surface-foreground': !isSelected('{{ value }}')
+                        {% else %}
+                        'text-surface-foreground': true
+                        {% endif %}
+                    }"
+                >
                     {{ label }}
                 </div>
                 {% if description %}
-                    <div class="text-sm mt-1" :class="{
-                        {% if not color or not accent %}
-                        'text-ink-600 dark:text-ink-400',
-                        {% else %}
-                        'text-{{ color }}-foreground',
-                        {% endif %}
-                    }">
+                    <div
+                        class="mt-1"
+                        :class="{
+                            {% if accent %}
+                            'text-{{ color }}-foreground': isSelected('{{ value }}') && variant.includes(['pills', 'segmented']),
+                            'text-surface-foreground-muted': !isSelected('{{ value }}')
+                            {% else %}
+                            'text-surface-foreground-muted': true
+                            {% endif %}
+                        }"
+                    >
                         {{ description }}
                     </div>
                 {% endif %}

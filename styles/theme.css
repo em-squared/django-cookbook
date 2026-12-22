@@ -43,6 +43,7 @@
 
 @theme {
     --color-surface-foreground: var(--color-ink-900);
+    --color-surface-foreground-muted: var(--color-ink-600);
     --color-outline: var(--color-ink-300);
 
     --color-info: var(--color-info);
@@ -65,6 +66,7 @@
     --color-accent-foreground: var(--color-red-950);
     --color-bg: var(--color-slate-900);
     --color-surface-foreground: var(--color-slate-50);
+    --color-surface-foreground-muted: var(--color-slate-400);
     --color-outline: var(--color-slate-700);
 
     --color-info: var(--color-blue-600);
@@ -81,7 +83,8 @@
     --color-warning-foreground: var(--color-warning-foreground);
 }
 
-@source inline("bg-accent text-accent-foreground border-accent bg-accent/5");
+/* Generate classes for dynamic usage of colors */
+@source inline("bg-accent text-accent-foreground border-accent bg-accent/{5}");
 @source inline("bg-info text-info-foreground border-info bg-info/5");
 @source inline("bg-success text-success-foreground border-success bg-success/5");
 @source inline("bg-danger text-danger-foreground border-danger bg-danger/5");
