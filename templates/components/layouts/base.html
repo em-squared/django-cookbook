@@ -31,7 +31,7 @@
     {% htmx_script %}
 </head>
 <body
-    class="min-h-screen font-sans bg-fixed bg-surface text-on-surface"
+    class="min-h-screen font-sans bg-fixed bg-surface text-surface-foreground"
     hx-headers='{ "X-CSRFToken": "{{ csrf_token }}" }'
     x-data="base"
     @resize.window="onResize()"
@@ -39,7 +39,7 @@
     {{ slot }}
 
     <!-- Cotton UI bundle first: it registers components on Alpine's alpine:init event -->
-    <script defer src="{% static 'django_cotton_ui/cotton-ui.min.js' %}"></script>
+    <script defer src="{% static 'js/cotton-ui-override.js' %}"></script>
 
     <!-- Alpine.js plugins, then Alpine core (deferred scripts run in order) -->
     <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>

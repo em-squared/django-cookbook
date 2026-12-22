@@ -1,7 +1,7 @@
 <c-layouts.app page-title="Home">
     <div class="flex flex-col gap-4">
         <h1>Hello World</h1>
-        <p>Is it home page? {{ request.resolver_match.url_name }}</p>
+        <p>Is it home page? app_name:url_name <c-ui.badge variant="solid">{{ request.resolver_match.app_name }}:{{ request.resolver_match.url_name }}</c-ui-badge></p>
 
         <!-- Dialog -->
         <h2 class="text-xl font-semibold">Dialogs</h2>
@@ -41,5 +41,49 @@
             </c-ui.dialog>
         </div>
         <!-- End Dialog -->
+
+        <!-- Checkboxes/Radios Segmented-->
+        <h2 class="text-xl font-semibold">Checkboxes/Radios Segmented</h2>
+
+        <c-ui.radio.group name="like" label="Do you like this page?" variant="pill" value="yes">
+            <c-ui.radio value="yes" label="Yes" color="success" />
+            <c-ui.radio value="no" label="No" color="danger" />
+            <c-ui.radio value="maybe" label="Maybe" color="warning" />
+            <c-ui.radio value="idontknow" label="I don't know" color="info" />
+            <c-ui.radio value="default" label="Can you repeat the question?" />
+        </c-ui.radio.group>
+
+        <c-ui.radio.group name="like" label="Do you like this page?" variant="segmented" value="yes">
+            <c-ui.radio value="yes" label="Yes" color="success" />
+            <c-ui.radio value="no" label="No" color="danger" />
+            <c-ui.radio value="maybe" label="Maybe" color="warning" />
+            <c-ui.radio value="idontknow" label="I don't know" color="info" />
+            <c-ui.radio value="default" label="Can you repeat the question?" />
+        </c-ui.radio.group>
+
+        <c-ui.radio.group name="like" label="Do you like this page?" variant="cards" value="yes">
+            <c-ui.radio value="yes" label="Yes" color="success" />
+            <c-ui.radio value="no" label="No" color="danger" />
+            <c-ui.radio value="maybe" label="Maybe" color="warning" />
+            <c-ui.radio value="idontknow" label="I don't know" color="info" />
+            <c-ui.radio value="default" label="Can you repeat the question?" />
+        </c-ui.radio.group>
+
+        <c-ui.checkbox.group name="checkbox-styles" label="Checkbox styles" variant="segmented">
+            <c-ui.checkbox value="info" label="Info" color="info" />
+            <c-ui.checkbox value="success" label="Success" color="success" />
+            <c-ui.checkbox value="danger" label="Danger" color="danger" />
+            <c-ui.checkbox value="warning" label="Warning" color="warning" />
+            <c-ui.checkbox value="default" label="Default" />
+        </c-ui.checkbox.group>
+
+        <c-ui.checkbox.group name="checkbox-styles" label="Checkbox styles" variant="cards">
+            <c-ui.checkbox value="info" label="Info" color="info" />
+            <c-ui.checkbox value="success" label="Success" color="success" />
+            <c-ui.checkbox value="danger" label="Danger" color="danger" />
+            <c-ui.checkbox value="warning" label="Warning" color="warning" />
+            <c-ui.checkbox value="default" label="Default" />
+        </c-ui.checkbox.group>
+        <!-- End Checkboxes/Radios Segmented-->
     </div>
 </c-layouts.app>

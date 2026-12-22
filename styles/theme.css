@@ -20,6 +20,19 @@
     --color-ink-950: var(--color-slate-950);
     --color-bg: var(--color-slate-50);
 
+    --color-info: var(--color-blue-500);
+    --color-info-content: var(--color-blue-600);
+    --color-info-foreground: var(--color-blue-50);
+    --color-success: var(--color-green-500);
+    --color-success-content: var(--color-green-600);
+    --color-success-foreground: var(--color-green-50);
+    --color-danger: var(--color-red-500);
+    --color-danger-content: var(--color-red-600);
+    --color-danger-foreground: var(--color-red-50);
+    --color-warning: var(--color-yellow-500);
+    --color-warning-content: var(--color-yellow-600);
+    --color-warning-foreground: var(--color-yellow-50);
+
     --radius-control: 0.375rem;
     --radius-box: 0.5rem;
 
@@ -29,8 +42,21 @@
 }
 
 @theme {
-    --color-on-surface: var(--color-ink-900);
+    --color-surface-foreground: var(--color-ink-900);
     --color-outline: var(--color-ink-300);
+
+    --color-info: var(--color-info);
+    --color-info-content: var(--color-info-content);
+    --color-info-foreground: var(--color-info-foreground);
+    --color-success: var(--color-success);
+    --color-success-content: var(--color-success-content);
+    --color-success-foreground: var(--color-success-foreground);
+    --color-danger: var(--color-danger);
+    --color-danger-content: var(--color-danger-content);
+    --color-danger-foreground: var(--color-danger-foreground);
+    --color-warning: var(--color-warning);
+    --color-warning-content: var(--color-warning-content);
+    --color-warning-foreground: var(--color-warning-foreground);
 }
 
 .dark {
@@ -38,6 +64,25 @@
     --color-accent-content: var(--color-red-300);
     --color-accent-foreground: var(--color-red-950);
     --color-bg: var(--color-slate-900);
-    --color-on-surface: var(--color-slate-50);
+    --color-surface-foreground: var(--color-slate-50);
     --color-outline: var(--color-slate-700);
+
+    --color-info: var(--color-blue-600);
+    --color-info-content: var(--color-blue-300);
+    --color-info-foreground: var(--color-blue-foreground);
+    --color-success: var(--color-green-600);
+    --color-success-content: var(--color-green-300);
+    --color-success-foreground: var(--color-success-foreground);
+    --color-danger: var(--color-red-600);
+    --color-danger-content: var(--color-red-300);
+    --color-danger-foreground: var(--color-danger-foreground);
+    --color-warning: var(--color-yellow-600);
+    --color-warning-content: var(--color-yellow-300);
+    --color-warning-foreground: var(--color-warning-foreground);
 }
+
+@source inline("bg-accent text-accent-foreground border-accent bg-accent/5");
+@source inline("bg-info text-info-foreground border-info bg-info/5");
+@source inline("bg-success text-success-foreground border-success bg-success/5");
+@source inline("bg-danger text-danger-foreground border-danger bg-danger/5");
+@source inline("bg-warning text-warning-foreground border-warning bg-warning/5");
