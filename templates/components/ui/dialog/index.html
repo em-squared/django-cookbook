@@ -9,6 +9,8 @@
      x-bind="root"
      x-id="['dialog']"
      {{ attrs }}
+     x-on:close="close()"
+     x-on:open="open()"
 >
     {# Trigger Wrapper #}
     <div x-bind="trigger" class="{{ trigger_class }}">

@@ -15,7 +15,7 @@
         
         <div class="flex justify-start gap-2">
             <!-- HTMX Dialog Form -->
-            <c-ui.dialog @examplesChanged.window="close()">
+            <c-ui.dialog id="add-example-dialog">
                 <c-slot name="trigger">
                     <c-ui.button
                         id="add-example-trigger"
@@ -35,14 +35,18 @@
             <c-ui.button href="{% url 'core:example_create' %}">{% trans 'Add example (standalone page)' %}</c-ui.button>
         </div>
 
+        <!-- Example List -->
         <div
             id="example-list"
             hx-get="{% url 'core:example_list' %}"
             hx-trigger="examplesChanged from:body"
             hx-swap="innerHTML"
+            hx-on:htmx:before-swap="window.Alpine && Alpine.destroyTree(this)"
+            hx-on:htmx:after-swap="window.Alpine && Alpine.initTree(this)"
         >
             <c-core.example-list :examples="examples" />
         </div>
+        <!-- End Example List -->
 
         <p>Is it home page? app_name:url_name <c-ui.badge variant="solid">{{ request.resolver_match.app_name }}:{{ request.resolver_match.url_name }}</c-ui-badge></p>
 
@@ -154,3 +158,18 @@
         <!-- End Checkboxes/Radios Segmented-->
     </div>
 </c-layouts.app>
+
+<script>
+    document.body.addEventListener('htmx:after:request', (evt) => {
+        console.log('htmx:after:request', evt);
+        const ctx = evt.detail.ctx;
+        if (ctx.request.action?.includes('{% url 'core:example_create' %}')
+                && ctx.request.method === 'POST'
+                && ctx.response.status == 204
+            ) {
+            console.log('example created');
+            // close the dialog
+            $dispatch('close');
+        }
+    });
+</script>

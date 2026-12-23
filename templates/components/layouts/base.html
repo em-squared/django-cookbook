@@ -75,7 +75,7 @@
         });
     </script>
     <script>
-        function closeDialogContaining(el) {
+        {% comment %} function closeDialogContaining(el) {
             let node = el;
             while (node) {
                 if (node._x_dataStack) {
@@ -106,7 +106,7 @@
             if (addHost) {
                 closeDialogContaining(addHost);
             }
-        });
+        }); {% endcomment %}
     </script>
 </body>
 </html>
